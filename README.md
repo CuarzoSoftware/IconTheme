@@ -19,8 +19,11 @@ Cuarzo from source). On its own:
 ```bash
 $ meson setup build --prefix=/usr
 $ sudo meson install -C build
-$ sudo cz-xdgkit-icon-theme-indexer   # If XDGKit is installed: lets Cuarzo's apps find icons quickly
 ```
+
+After installing, it runs XDGKit's indexer (`cz-xdgkit-icon-theme-indexer`) if it's installed, which
+lets Cuarzo's apps find icons quickly. Not when staging with `DESTDIR` (e.g. distro packages, whose
+triggers run it instead), nor without root (it says to run it with `sudo`).
 
 To uninstall, remove `/usr/share/icons/WhiteSur` and `/usr/share/icons/WhiteSur-light` (the themes are
 copied by an install script, which `ninja uninstall` doesn't undo).
